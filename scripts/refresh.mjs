@@ -45,7 +45,9 @@ for (const video of guestVideos) {
   const older = catalog.videos.findIndex(record =>
     record.kind === 'video' && record.publishedAt && record.publishedAt.slice(0,10) < video.publishedAt
   );
-  const position = older < 0 ? catalog.videos.findLastIndex(record => record.kind === 'video') + 1 : older;
+  const firstShort = catalog.videos.findIndex(record => record.kind === 'short');
+  const endOfVideos = firstShort < 0 ? catalog.videos.length : firstShort;
+  const position = older < 0 ? endOfVideos : Math.min(older, endOfVideos);
   catalog.videos.splice(position,0,{...guestRecords.get(video.id),...video});
 }
 // Keep the two versions of this shiur together, including the upload from the podcast playlist.
