@@ -8,6 +8,8 @@ on:
   schedule:
     - cron: '0 8 * * *'
       timezone: America/New_York
+    - cron: '0 17 * * *'
+      timezone: America/New_York
 
 concurrency:
   group: video-library-publish
