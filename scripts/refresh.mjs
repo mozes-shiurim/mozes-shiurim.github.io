@@ -4,6 +4,13 @@ import {refreshCatalog} from './collector.mjs';
 // Approved recordings published by other channels, with their YouTube upload dates.
 const guestVideos = [
   {
+    "id": "rVWaNUUY2wk",
+    "title": "#62: Reb Yisroel Moses (PART 2) - אידיש: ר׳ ישראל מאזעס",
+    "kind": "video",
+    "duration": "2:27:43",
+    "publishedAt": "2026-12-09T13:30:21-08:00"
+  },
+  {
     "id": "1x-J1qftkyo",
     "title": "א געשמאַק אין אַ מצווה ● שיעור ופאַרברענג מיט ר׳ ישראל מוזעס שליט\"א בבית ר׳ אברמי ברייער",
     "kind": "video",
@@ -42,9 +49,13 @@ const guestIds = new Set(guestVideos.map(video => video.id));
 const guestRecords = new Map(catalog.videos.filter(video => guestIds.has(video.id)).map(video => [video.id,video]));
 catalog.videos = catalog.videos.filter(video => !guestIds.has(video.id));
 for (const video of guestVideos) {
-  const older = catalog.videos.findIndex(record =>
-    record.kind === 'video' && record.publishedAt && record.publishedAt.slice(0,10) < video.publishedAt
-  );
+  const older = catalog.videos.findIndex(record => {
+    if (record.kind !== 'video' || !record.publishedAt) return false;
+    if (record.publishedAt.length > 10 && video.publishedAt.length > 10) {
+      return Date.parse(record.publishedAt) < Date.parse(video.publishedAt);
+    }
+    return record.publishedAt.slice(0,10) < video.publishedAt.slice(0,10);
+  });
   const firstShort = catalog.videos.findIndex(record => record.kind === 'short');
   const endOfVideos = firstShort < 0 ? catalog.videos.length : firstShort;
   const position = older < 0 ? endOfVideos : Math.min(older, endOfVideos);
