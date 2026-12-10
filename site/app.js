@@ -71,12 +71,15 @@ function finishVideo(){
 }
 function playDirect(v,source,token){
  const video=element('video');
+ const resume=positionFor(history[v.id]);
+ video.preload='auto';
+ message(resume>0?'Loading your saved position…':'Loading video…');
  video.controls=true;
  video.playsInline=true;
  video.tabIndex=0;
  video.setAttribute('aria-label',v.title);
  Object.assign(video.style,{display:'block',width:'100%',height:'100%',position:'absolute',inset:'0'});
- const playVideo=()=>video.play().catch(()=>{if(token===loadingToken&&!video.error)message('Tap Play in the video player to continue.')});
+ const playVideo=()=>video.play().catch(error=>{if(token===loadingToken&&error.name==='NotAllowedError')message('Tap Play in the video player to continue.')});
  player={
   getVideoData:()=>({video_id:v.id}),
   getCurrentTime:()=>video.currentTime,
@@ -88,12 +91,10 @@ function playDirect(v,source,token){
  };
  video.addEventListener('loadedmetadata',()=>{
   if(token!==loadingToken)return;
-  const resume=positionFor(history[v.id]);
   if(resume>0&&resume<video.duration)video.currentTime=resume;
   ready=true;
   $('restart').disabled=false;
   timer=setInterval(()=>save(),3000);
-  playVideo();
  },{once:true});
  video.addEventListener('playing',()=>{if(token===loadingToken){played=true;message('')}});
  video.addEventListener('pause',()=>{if(token===loadingToken)save()});
@@ -102,6 +103,7 @@ function playDirect(v,source,token){
  video.addEventListener('error',()=>{if(token===loadingToken)message('The direct video could not load. Try “Watch on YouTube”.')});
  $('player').replaceChildren(video);
  video.src=source;
+ playVideo();
 }
 async function play(v){
  save();const direct=directVideoIds.has(v.id);const reuse=!!(player&&ready&&!direct&&!directVideoIds.has(active?.id));clearInterval(timer);timer=null;played=false;active=v;const token=++loadingToken;
@@ -128,6 +130,12 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.
 if(!storageAvailable)$('historynote').textContent='Your browser is blocking saved progress. Progress is available only during this visit.';
 const catalogVersion = Date.now();
 Promise.all([fetch(`./videos.json?v=${catalogVersion}`).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch(`./podcasts.json?v=${catalogVersion}`).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>null)]).then(([data,pod])=>{videos=data;podcast=pod;if(pod){const byId=new Map(videos.map(v=>[v.id,v]));pod.videos=pod.videos.map(v=>({...v,views:v.views||byId.get(v.id)?.views,publishedAt:v.publishedAt||byId.get(v.id)?.publishedAt}));const ids=new Set(videos.map(v=>v.id));for(const v of pod.videos)if(!ids.has(v.id)){videos.push(v);ids.add(v.id)}$('podcastname').textContent=pod.title;$('podcastcount').textContent=pod.videos.length}else{$('podcastintro').textContent='The podcast could not load. Please refresh to try again.'}const n=videos.filter(v=>v.kind==='short').length;$('allcount').textContent=videos.length;$('videocount').textContent=videos.length-n;$('shortcount').textContent=n;$('summary').textContent=`${videos.length-n} SHIURIM  /  ${n} SHORTS  /  ONE COLLECTION`;render()}).catch(()=>{$('resultcount').textContent='The collection could not load.';$('grid').append(element('p','empty','Please refresh to try again, or open the YouTube channel above.'))});
+
+// Warm the connection without downloading either interview before a click.
+const mediaConnection=element('link');
+mediaConnection.rel='preconnect';
+mediaConnection.href='https://media.yisroelmozes.com';
+document.head.append(mediaConnection);
 
 // Warm the API while the visitor browses; no media starts before a click.
 youtubeAPI().catch(()=>{});
