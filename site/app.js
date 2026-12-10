@@ -1,6 +1,7 @@
 import {uploadLabel,uploadDetails} from './upload-date.mjs';
 import {positionFor,nextIndex,progressRecord,percent,timeLabel} from './playback-state.mjs';
 const $=id=>document.getElementById(id),KEY='mozes-progress-v1';
+const directVideoIds = new Set(['z6CQ2Rw7Av4','rVWaNUUY2wk']);
 let videos=[],podcast=null,tab='all',limit=24,filtered=[],history={},queue=[],queueIndex=-1,active=null,player=null,ready=false,loadingToken=0,timer=null,apiPromise=null,played=false,lastTrigger=null,mode='large';
 let storageAvailable=true;
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))history=saved;}catch{storageAvailable=false}
@@ -63,16 +64,56 @@ function save(ended=false){
  if(!player||!ready||!active||!played)return;
  try{if(player.getVideoData?.().video_id!==active.id)return;const record=progressRecord(history[active.id],player.getCurrentTime(),player.getDuration(),ended);if(record){history[active.id]=record;storeProgress();updateCard(active.id);$('currentprogress').textContent='';updateYouTubeLink()}}catch{}
 }
+function finishVideo(){
+ save(true);
+ if($('autonext').checked&&nextIndex(queue,queueIndex)>=0){queueIndex++;play(queue[queueIndex])}
+ else message(nextIndex(queue,queueIndex)<0?'You reached the end of this queue.':'Video finished. Choose Next to continue.');
+}
+function playDirect(v,source,token){
+ const video=element('video');
+ video.controls=true;
+ video.playsInline=true;
+ video.tabIndex=0;
+ video.setAttribute('aria-label',v.title);
+ Object.assign(video.style,{display:'block',width:'100%',height:'100%',position:'absolute',inset:'0'});
+ const playVideo=()=>video.play().catch(()=>{if(token===loadingToken&&!video.error)message('Tap Play in the video player to continue.')});
+ player={
+  getVideoData:()=>({video_id:v.id}),
+  getCurrentTime:()=>video.currentTime,
+  getDuration:()=>video.duration,
+  seekTo:seconds=>{video.currentTime=seconds},
+  playVideo,
+  pauseVideo:()=>video.pause(),
+  destroy:()=>{video.pause();video.removeAttribute('src');video.load()}
+ };
+ video.addEventListener('loadedmetadata',()=>{
+  if(token!==loadingToken)return;
+  const resume=positionFor(history[v.id]);
+  if(resume>0&&resume<video.duration)video.currentTime=resume;
+  ready=true;
+  $('restart').disabled=false;
+  timer=setInterval(()=>save(),3000);
+  playVideo();
+ },{once:true});
+ video.addEventListener('playing',()=>{if(token===loadingToken){played=true;message('')}});
+ video.addEventListener('pause',()=>{if(token===loadingToken)save()});
+ video.addEventListener('seeked',()=>{if(token===loadingToken)save()});
+ video.addEventListener('ended',()=>{if(token===loadingToken)finishVideo()});
+ video.addEventListener('error',()=>{if(token===loadingToken)message('The direct video could not load. Try “Watch on YouTube”.')});
+ $('player').replaceChildren(video);
+ video.src=source;
+}
 async function play(v){
- save();const reuse=!!(player&&ready);clearInterval(timer);timer=null;played=false;active=v;const token=++loadingToken;
+ save();const direct=directVideoIds.has(v.id);const reuse=!!(player&&ready&&!direct&&!directVideoIds.has(active?.id));clearInterval(timer);timer=null;played=false;active=v;const token=++loadingToken;
  $('watchtitle').textContent=v.title;updateYouTubeLink();$('player').classList.toggle('short',v.kind==='short');$('restart').disabled=true;$('currentprogress').textContent='';message('');updateQueue();
  if(reuse){$('restart').disabled=false;player.getIframe().title=v.title;player.loadVideoById({videoId:v.id,startSeconds:Math.floor(positionFor(history[v.id]))});timer=setInterval(()=>save(),3000);return}
  ready=false;if(player){try{player.destroy()}catch{}player=null}
+ if(direct){playDirect(v,`https://media.yisroelmozes.com/video/${v.id}.mp4`,token);return}
  $('player').replaceChildren(element('div'));$('player').firstChild.id='youtube-player';
  try{await youtubeAPI();if(token!==loadingToken)return;
  player=new YT.Player('youtube-player',{videoId:v.id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin,start:Math.floor(positionFor(history[v.id]))},events:{
   onReady:e=>{if(token!==loadingToken)return;ready=true;$('restart').disabled=false;message('');const frame=e.target.getIframe();frame.title=v.title;frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');e.target.playVideo();timer=setInterval(()=>save(),3000)},
-  onStateChange:e=>{if(!active||player?.getVideoData?.().video_id!==active.id)return;if(e.data===YT.PlayerState.PLAYING){played=true;message('')}if(e.data===YT.PlayerState.PAUSED)save();if(e.data===YT.PlayerState.ENDED){save(true);if($('autonext').checked&&nextIndex(queue,queueIndex)>=0){queueIndex++;play(queue[queueIndex])}else message(nextIndex(queue,queueIndex)<0?'You reached the end of this queue.':'Video finished. Choose Next to continue.')}},
+  onStateChange:e=>{if(!active||player?.getVideoData?.().video_id!==active.id)return;if(e.data===YT.PlayerState.PLAYING){played=true;message('')}if(e.data===YT.PlayerState.PAUSED)save();if(e.data===YT.PlayerState.ENDED)finishVideo()},
   onError:e=>{if(!active||player?.getVideoData?.().video_id!==active.id)return;message([101,150].includes(e.data)?'This video cannot play on other websites. Use “Watch on YouTube” or choose Next.':'YouTube could not play this video. Your filter, connection, or the video’s availability may be the reason. Try the YouTube link or choose Next.')},
   onAutoplayBlocked:()=>{if(active)message('Tap Play inside the YouTube player to continue. Your browser blocked automatic playback.')}
  }});
@@ -81,7 +122,7 @@ async function play(v){
 function start(v,newMode,trigger){lastTrigger=trigger;queue=[...filtered];queueIndex=queue.findIndex(x=>x.id===v.id);if(queueIndex<0){queue=[v];queueIndex=0}$('watch').hidden=false;setMode(newMode);play(v);$('closeplayer').focus()}
 function stop(){save();++loadingToken;clearInterval(timer);timer=null;if(player){try{player.destroy()}catch{}}player=null;ready=false;active=null;$('watch').hidden=true;$('backdrop').hidden=true;document.body.classList.remove('modal-open');$('player').replaceChildren();render();if(lastTrigger?.isConnected)lastTrigger.focus()}
 $('closeplayer').onclick=stop;$('backdrop').onclick=()=>setMode('dock');$('minimize').onclick=()=>setMode(mode==='dock'?'large':'dock');$('next').onclick=()=>{if(nextIndex(queue,queueIndex)>=0){queueIndex++;play(queue[queueIndex])}};$('previous').onclick=()=>{if(queueIndex>0){queueIndex--;play(queue[queueIndex])}};$('restart').onclick=()=>{if(ready){player.seekTo(0,true);player.playVideo()}};
-$('watch').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setMode('dock')}if(e.key==='Tab'&&mode==='large'){const items=[...$('watch').querySelectorAll('button:not(:disabled),input,a,iframe')].filter(x=>!x.hidden);const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+$('watch').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setMode('dock')}if(e.key==='Tab'&&mode==='large'){const items=[...$('watch').querySelectorAll('button:not(:disabled),input,a,iframe,video')].filter(x=>!x.hidden);const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('pagehide',()=>save());
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;limit=24;document.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-selected',String(t===b)));render()});$('query').oninput=()=>{limit=24;render()};$('sort').onchange=$('viewfilter').onchange=()=>{limit=24;render()};$('more').onclick=()=>{limit+=24;render()};
 if(!storageAvailable)$('historynote').textContent='Your browser is blocking saved progress. Progress is available only during this visit.';
