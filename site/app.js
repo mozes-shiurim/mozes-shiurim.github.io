@@ -125,11 +125,38 @@ function start(v,newMode,trigger){lastTrigger=trigger;queue=[...filtered];queueI
 function stop(){save();++loadingToken;clearInterval(timer);timer=null;if(player){try{player.destroy()}catch{}}player=null;ready=false;active=null;$('watch').hidden=true;$('backdrop').hidden=true;document.body.classList.remove('modal-open');$('player').replaceChildren();render();if(lastTrigger?.isConnected)lastTrigger.focus()}
 $('closeplayer').onclick=stop;$('backdrop').onclick=()=>setMode('dock');$('minimize').onclick=()=>setMode(mode==='dock'?'large':'dock');$('next').onclick=()=>{if(nextIndex(queue,queueIndex)>=0){queueIndex++;play(queue[queueIndex])}};$('previous').onclick=()=>{if(queueIndex>0){queueIndex--;play(queue[queueIndex])}};$('restart').onclick=()=>{if(ready){player.seekTo(0,true);player.playVideo()}};
 $('watch').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setMode('dock')}if(e.key==='Tab'&&mode==='large'){const items=[...$('watch').querySelectorAll('button:not(:disabled),input,a,iframe,video')].filter(x=>!x.hidden);const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('pagehide',()=>save());
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;limit=24;document.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-selected',String(t===b)));render()});$('query').oninput=()=>{limit=24;render()};$('sort').onchange=$('viewfilter').onchange=()=>{limit=24;render()};$('more').onclick=()=>{limit+=24;render()};
+// Keep the current library view on reload without changing saved video progress.
+const VIEW_KEY='mozes-library-view-v1';
+let restoreScroll=null;
+let catalogReady=false;
+function saveLibraryView(){
+ if(!catalogReady)return;
+ try{sessionStorage.setItem(VIEW_KEY,JSON.stringify({tab,query:$('query').value,filter:$('viewfilter').value,sort:$('sort').value,limit,scrollY:Math.max(0,window.scrollY||0)}))}catch{}
+}
+function selectLibraryTab(next){
+ tab=next;document.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===tab)));
+}
+function restoreLibraryView(){
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(VIEW_KEY)||'null');
+  if(!saved||!['all','video','short','podcast'].includes(saved.tab))return;
+  selectLibraryTab(saved.tab);
+  if(typeof saved.query==='string')$('query').value=saved.query;
+  if(['all','progress','unwatched','watched'].includes(saved.filter))$('viewfilter').value=saved.filter;
+  if(['channel','views','title','reverse'].includes(saved.sort))$('sort').value=saved.sort;
+  if(Number.isSafeInteger(saved.limit)&&saved.limit>=24)limit=Math.min(saved.limit,10000);
+  if(Number.isFinite(saved.scrollY)&&saved.scrollY>=0){restoreScroll=saved.scrollY;window.history.scrollRestoration='manual';}
+ }catch{}
+}
+restoreLibraryView();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();saveLibraryView()}});window.addEventListener('pagehide',()=>{save();saveLibraryView()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{selectLibraryTab(b.dataset.tab);limit=24;render();saveLibraryView()});
+$('query').oninput=()=>{limit=24;render();saveLibraryView()};
+$('sort').onchange=$('viewfilter').onchange=()=>{limit=24;render();saveLibraryView()};
+$('more').onclick=()=>{limit+=24;render();saveLibraryView()};
 if(!storageAvailable)$('historynote').textContent='Your browser is blocking saved progress. Progress is available only during this visit.';
 const catalogVersion = Date.now();
-Promise.all([fetch(`./videos.json?v=${catalogVersion}`).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch(`./podcasts.json?v=${catalogVersion}`).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>null)]).then(([data,pod])=>{videos=data;podcast=pod;if(pod){const byId=new Map(videos.map(v=>[v.id,v]));pod.videos=pod.videos.map(v=>({...v,views:v.views||byId.get(v.id)?.views,publishedAt:v.publishedAt||byId.get(v.id)?.publishedAt}));const ids=new Set(videos.map(v=>v.id));for(const v of pod.videos)if(!ids.has(v.id)){videos.push(v);ids.add(v.id)}$('podcastname').textContent=pod.title;$('podcastcount').textContent=pod.videos.length}else{$('podcastintro').textContent='The podcast could not load. Please refresh to try again.'}const n=videos.filter(v=>v.kind==='short').length;$('allcount').textContent=videos.length;$('videocount').textContent=videos.length-n;$('shortcount').textContent=n;$('summary').textContent=`${videos.length-n} SHIURIM  /  ${n} SHORTS  /  ONE COLLECTION`;render()}).catch(()=>{$('resultcount').textContent='The collection could not load.';$('grid').append(element('p','empty','Please refresh to try again, or open the YouTube channel above.'))});
+Promise.all([fetch(`./videos.json?v=${catalogVersion}`).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch(`./podcasts.json?v=${catalogVersion}`).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>null)]).then(([data,pod])=>{videos=data;podcast=pod;if(pod){const byId=new Map(videos.map(v=>[v.id,v]));pod.videos=pod.videos.map(v=>({...v,views:v.views||byId.get(v.id)?.views,publishedAt:v.publishedAt||byId.get(v.id)?.publishedAt}));const ids=new Set(videos.map(v=>v.id));for(const v of pod.videos)if(!ids.has(v.id)){videos.push(v);ids.add(v.id)}$('podcastname').textContent=pod.title;$('podcastcount').textContent=pod.videos.length}else{$('podcastintro').textContent='The podcast could not load. Please refresh to try again.'}const n=videos.filter(v=>v.kind==='short').length;$('allcount').textContent=videos.length;$('videocount').textContent=videos.length-n;$('shortcount').textContent=n;$('summary').textContent=`${videos.length-n} SHIURIM  /  ${n} SHORTS  /  ONE COLLECTION`;render();catalogReady=true;if(restoreScroll!==null){const y=restoreScroll;restoreScroll=null;requestAnimationFrame(()=>{window.scrollTo({top:y,behavior:'instant'});saveLibraryView()})}}).catch(()=>{$('resultcount').textContent='The collection could not load.';$('grid').append(element('p','empty','Please refresh to try again, or open the YouTube channel above.'))});
 
 // Warm the connection without downloading either interview before a click.
 const mediaConnection=element('link');
