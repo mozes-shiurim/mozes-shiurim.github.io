@@ -3,6 +3,14 @@
   "viewsVersion": 2,
   "videos": [
     {
+      "id": "DjE7tkbmh4k",
+      "title": "נאך א בעבי | שיעור רק לאברכים | הרב ישראל מאזעס שליט\"א | אידיש ",
+      "kind": "video",
+      "duration": "20:16",
+      "views": "40 views",
+      "publishedAt": "2026-12-17T21:00:26+00:00"
+    },
+    {
       "id": "rVWaNUUY2wk",
       "title": "#62: Reb Yisroel Moses (PART 2) - אידיש: ר׳ ישראל מאזעס",
       "kind": "video",
@@ -14,7 +22,7 @@
       "title": "חנוכה איז זיס | שיעור בחבורת פריעדמאן | הרב ישראל מאזעס שליט״א | אידיש",
       "kind": "video",
       "duration": "1:00:45",
-      "views": "514 views",
+      "views": "519 views",
       "publishedAt": "2026-12-09T19:00:20+00:00"
     },
     {
@@ -126,7 +134,7 @@
       "title": "במי אני בוחר? | הרב ישראל מוזס שליט\"א | עברית ",
       "kind": "video",
       "duration": "21:20",
-      "views": "864 views",
+      "views": "865 views",
       "publishedAt": "2026-10-13T10:00:09-07:00"
     },
     {
@@ -555,7 +563,7 @@
       "title": "ווי אזוי גיבט מען זיך א עצה מיט די שונאי ישראל | אמונה - חלק שני - ד",
       "kind": "short",
       "duration": "",
-      "views": "116 views",
+      "views": "122 views",
       "publishedAt": "2026-12-17T08:30:28+00:00"
     },
     {
@@ -571,7 +579,7 @@
       "title": "new kosher website",
       "kind": "short",
       "duration": "",
-      "views": "195 views",
+      "views": "202 views",
       "publishedAt": "2026-12-15T18:38:28+00:00"
     },
     {
@@ -579,7 +587,7 @@
       "title": "ווילסט זעהן מופתים גלייב | אמונה - חלק שני - ג'",
       "kind": "short",
       "duration": "",
-      "views": "475 views",
+      "views": "479 views",
       "publishedAt": "2026-12-13T21:24:35+00:00"
     },
     {
@@ -603,7 +611,7 @@
       "title": "דיין פעין האט מיט דיין טאטע'ס כפירה | אמונה - חלק שני - אות א'",
       "kind": "short",
       "duration": "",
-      "views": "166 views",
+      "views": "167 views",
       "publishedAt": "2026-12-10T17:30:09+00:00"
     },
     {
@@ -683,7 +691,7 @@
       "title": "צינדן די ליכט מיט שמחה",
       "kind": "short",
       "duration": "",
-      "views": "888 views",
+      "views": "889 views",
       "publishedAt": "2026-12-05T23:00:28+00:00"
     },
     {
@@ -2892,11 +2900,19 @@
     "title": "נאר מיט שמחה",
     "videos": [
       {
+        "id": "DjE7tkbmh4k",
+        "title": "נאך א בעבי | שיעור רק לאברכים | הרב ישראל מאזעס שליט\"א | אידיש ",
+        "kind": "video",
+        "duration": "20:16",
+        "views": "40 views",
+        "publishedAt": "2026-12-17T21:00:26+00:00"
+      },
+      {
         "id": "Ts69qUMfqCU",
         "title": "חנוכה איז זיס | שיעור בחבורת פריעדמאן | הרב ישראל מאזעס שליט״א | אידיש",
         "kind": "video",
         "duration": "1:00:45",
-        "views": "514 views",
+        "views": "515 views",
         "publishedAt": "2026-12-09T19:00:20+00:00"
       },
       {
@@ -2976,7 +2992,7 @@
         "title": "במי אני בוחר? | הרב ישראל מוזס שליט\"א | עברית ",
         "kind": "video",
         "duration": "21:20",
-        "views": "864 views",
+        "views": "865 views",
         "publishedAt": "2026-10-13T10:00:09-07:00"
       },
       {
@@ -3381,6 +3397,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-17T19:08:38.639Z",
-  "added": 0
+  "checkedAt": "2026-12-17T22:46:13.343Z",
+  "added": 1
 }
