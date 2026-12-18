@@ -7,7 +7,7 @@
       "title": "נאך א בעבי | שיעור רק לאברכים | הרב ישראל מאזעס שליט\"א | אידיש ",
       "kind": "video",
       "duration": "20:16",
-      "views": "40 views",
+      "views": "235 views",
       "publishedAt": "2026-12-17T21:00:26+00:00"
     },
     {
@@ -381,7 +381,7 @@
       "title": "שיעור הכנה לפסח | הרב ישראל מאזעס שליט\"א | אידיש ",
       "kind": "video",
       "duration": "44:42",
-      "views": "704 views",
+      "views": "705 views",
       "publishedAt": "2026-03-26T10:30:07-07:00"
     },
     {
@@ -559,11 +559,19 @@
       "publishedAt": "2025-10-29"
     },
     {
+      "id": "ov0T7PjPJjk",
+      "title": "היט דיך דיין אויגן וועסטו אויסגעהיילט ווערן | אמונה - חלק שני - ה'",
+      "kind": "short",
+      "duration": "",
+      "views": "24 views",
+      "publishedAt": "2026-12-18T00:30:20+00:00"
+    },
+    {
       "id": "0-LaH0J4rTo",
       "title": "ווי אזוי גיבט מען זיך א עצה מיט די שונאי ישראל | אמונה - חלק שני - ד",
       "kind": "short",
       "duration": "",
-      "views": "122 views",
+      "views": "130 views",
       "publishedAt": "2026-12-17T08:30:28+00:00"
     },
     {
@@ -587,7 +595,7 @@
       "title": "ווילסט זעהן מופתים גלייב | אמונה - חלק שני - ג'",
       "kind": "short",
       "duration": "",
-      "views": "479 views",
+      "views": "480 views",
       "publishedAt": "2026-12-13T21:24:35+00:00"
     },
     {
@@ -643,7 +651,7 @@
       "title": "ווילסט שרייען שייגעץ??? #ישראלמאזעס #אהבתישראל #אידיש",
       "kind": "short",
       "duration": "",
-      "views": "625 views",
+      "views": "626 views",
       "publishedAt": "2026-12-09T00:00:05+00:00"
     },
     {
@@ -683,7 +691,7 @@
       "title": "חנוכה איז א צייט פאר די קינדער",
       "kind": "short",
       "duration": "",
-      "views": "692 views",
+      "views": "698 views",
       "publishedAt": "2026-12-06T20:00:28+00:00"
     },
     {
@@ -1371,7 +1379,7 @@
       "title": "דורך תאוות האכילה האט מען נישט ליב אלע קינדער גלייך | אהבה - חלק שני - אות ה'",
       "kind": "short",
       "duration": "",
-      "views": "195 views",
+      "views": "196 views",
       "publishedAt": "2026-09-02T21:00:11-07:00"
     },
     {
@@ -2699,7 +2707,7 @@
       "title": "We are here to follow god's commands...#yiddish",
       "kind": "short",
       "duration": "",
-      "views": "930 views",
+      "views": "931 views",
       "publishedAt": "2026-03-29T11:54:48-07:00"
     },
     {
@@ -2904,7 +2912,7 @@
         "title": "נאך א בעבי | שיעור רק לאברכים | הרב ישראל מאזעס שליט\"א | אידיש ",
         "kind": "video",
         "duration": "20:16",
-        "views": "40 views",
+        "views": "235 views",
         "publishedAt": "2026-12-17T21:00:26+00:00"
       },
       {
@@ -2912,7 +2920,7 @@
         "title": "חנוכה איז זיס | שיעור בחבורת פריעדמאן | הרב ישראל מאזעס שליט״א | אידיש",
         "kind": "video",
         "duration": "1:00:45",
-        "views": "515 views",
+        "views": "519 views",
         "publishedAt": "2026-12-09T19:00:20+00:00"
       },
       {
@@ -3232,7 +3240,7 @@
         "title": "שיעור הכנה לפסח | הרב ישראל מאזעס שליט\"א | אידיש ",
         "kind": "video",
         "duration": "44:42",
-        "views": "704 views",
+        "views": "705 views",
         "publishedAt": "2026-03-26T10:30:07-07:00"
       },
       {
@@ -3397,6 +3405,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-17T22:46:13.343Z",
+  "checkedAt": "2026-12-18T01:49:03.571Z",
   "added": 1
 }
