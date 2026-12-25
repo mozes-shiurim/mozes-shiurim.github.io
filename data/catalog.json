@@ -3,11 +3,19 @@
   "viewsVersion": 2,
   "videos": [
     {
+      "id": "wfRHTwZrrNY",
+      "title": "וואס האב איך פון לעבן??? | הרב ישראל מאזעס שליט\"א | אידיש ",
+      "kind": "video",
+      "duration": "1:08:36",
+      "views": "192 views",
+      "publishedAt": "2026-12-24T21:00:32+00:00"
+    },
+    {
       "id": "DjE7tkbmh4k",
       "title": "נאך א בעבי | שיעור רק לאברכים | הרב ישראל מאזעס שליט\"א | אידיש ",
       "kind": "video",
       "duration": "20:16",
-      "views": "8.9 thousand views",
+      "views": "9 thousand views",
       "publishedAt": "2026-12-17T21:00:26+00:00"
     },
     {
@@ -22,7 +30,7 @@
       "title": "חנוכה איז זיס | שיעור בחבורת פריעדמאן | הרב ישראל מאזעס שליט״א | אידיש",
       "kind": "video",
       "duration": "1:00:45",
-      "views": "599 views",
+      "views": "600 views",
       "publishedAt": "2026-12-09T19:00:20+00:00"
     },
     {
@@ -38,7 +46,7 @@
       "title": "וואס איז אהבת ישראל? | הרב ישראל מאזעס שליט״א | אידיש",
       "kind": "video",
       "duration": "45:40",
-      "views": "743 views",
+      "views": "744 views",
       "publishedAt": "2026-11-26T23:30:04+00:00"
     },
     {
@@ -62,7 +70,7 @@
       "title": "ערב קבלות שיעור תורה בעיר התשובה חולון ח׳ בחשוון תשפ״ז | הרב ישראל מוזס שליט״א | עברית",
       "kind": "video",
       "duration": "23:50",
-      "views": "267 views",
+      "views": "269 views",
       "publishedAt": "2026-11-11T01:33:10+00:00"
     },
     {
@@ -134,7 +142,7 @@
       "title": "במי אני בוחר? | הרב ישראל מוזס שליט\"א | עברית ",
       "kind": "video",
       "duration": "21:20",
-      "views": "881 views",
+      "views": "882 views",
       "publishedAt": "2026-10-13T10:00:09-07:00"
     },
     {
@@ -468,7 +476,7 @@
       "title": "שיעור בקרית יואל בביהמ\"ד ברסלב 143 Acres Rd. | רבי ישראל מאזעס | אידיש",
       "kind": "video",
       "duration": "49:24",
-      "views": "921 views",
+      "views": "923 views",
       "publishedAt": "2026-01-23T06:34:40-08:00"
     },
     {
@@ -559,11 +567,19 @@
       "publishedAt": "2025-10-29"
     },
     {
+      "id": "459du2SoMlo",
+      "title": "שבת איז זיס",
+      "kind": "short",
+      "duration": "",
+      "views": "236 views",
+      "publishedAt": "2026-12-24T23:01:41+00:00"
+    },
+    {
       "id": "FBQVNoKCnGs",
       "title": "וועסט זיך היילן ביי די זעכצוג",
       "kind": "short",
       "duration": "",
-      "views": "120 views",
+      "views": "237 views",
       "publishedAt": "2026-12-24T18:00:14+00:00"
     },
     {
@@ -571,7 +587,7 @@
       "title": "דארפסט א נחמה האב אמונה | אמונה - חלק שני - ח",
       "kind": "short",
       "duration": "",
-      "views": "163 views",
+      "views": "178 views",
       "publishedAt": "2026-12-24T15:30:08+00:00"
     },
     {
@@ -579,7 +595,7 @@
       "title": "גרויסע פרענטשעס מיט קליינע רבי’ס",
       "kind": "short",
       "duration": "",
-      "views": "171 views",
+      "views": "185 views",
       "publishedAt": "2026-12-23T23:00:24+00:00"
     },
     {
@@ -587,7 +603,7 @@
       "title": "ביסט אסאך מער משוגע",
       "kind": "short",
       "duration": "",
-      "views": "201 views",
+      "views": "215 views",
       "publishedAt": "2026-12-23T18:00:10+00:00"
     },
     {
@@ -595,7 +611,7 @@
       "title": "family plan",
       "kind": "short",
       "duration": "",
-      "views": "151 views",
+      "views": "157 views",
       "publishedAt": "2026-12-22T23:00:32+00:00"
     },
     {
@@ -603,7 +619,7 @@
       "title": "אסאך רבי'ס שאט פאר די אמונה | אמונה - חלק שני - אות ז'",
       "kind": "short",
       "duration": "",
-      "views": "215 views",
+      "views": "216 views",
       "publishedAt": "2026-12-22T22:30:32+00:00"
     },
     {
@@ -611,7 +627,7 @@
       "title": "ער האט א פראבלעים",
       "kind": "short",
       "duration": "",
-      "views": "308 views",
+      "views": "310 views",
       "publishedAt": "2026-12-22T18:00:33+00:00"
     },
     {
@@ -619,7 +635,7 @@
       "title": "איך האב אים אריין געזאגט",
       "kind": "short",
       "duration": "",
-      "views": "71 views",
+      "views": "72 views",
       "publishedAt": "2026-12-22T18:00:07+00:00"
     },
     {
@@ -627,7 +643,7 @@
       "title": "איז קינדער א פראבלעים?",
       "kind": "short",
       "duration": "",
-      "views": "502 views",
+      "views": "504 views",
       "publishedAt": "2026-12-21T23:00:21+00:00"
     },
     {
@@ -635,7 +651,7 @@
       "title": "דוירט איז א המשך פון דא",
       "kind": "short",
       "duration": "",
-      "views": "669 views",
+      "views": "672 views",
       "publishedAt": "2026-12-21T20:00:03+00:00"
     },
     {
@@ -667,7 +683,7 @@
       "title": "היט דיך דיין אויגן וועסטו אויסגעהיילט ווערן | אמונה - חלק שני - ה'",
       "kind": "short",
       "duration": "",
-      "views": "187 views",
+      "views": "188 views",
       "publishedAt": "2026-12-18T00:30:20+00:00"
     },
     {
@@ -755,7 +771,7 @@
       "title": "ווילסט שרייען שייגעץ??? #ישראלמאזעס #אהבתישראל #אידיש",
       "kind": "short",
       "duration": "",
-      "views": "705 views",
+      "views": "716 views",
       "publishedAt": "2026-12-09T00:00:05+00:00"
     },
     {
@@ -795,7 +811,7 @@
       "title": "חנוכה איז א צייט פאר די קינדער",
       "kind": "short",
       "duration": "",
-      "views": "727 views",
+      "views": "728 views",
       "publishedAt": "2026-12-06T20:00:28+00:00"
     },
     {
@@ -803,7 +819,7 @@
       "title": "צינדן די ליכט מיט שמחה",
       "kind": "short",
       "duration": "",
-      "views": "908 views",
+      "views": "909 views",
       "publishedAt": "2026-12-05T23:00:28+00:00"
     },
     {
@@ -907,7 +923,7 @@
       "title": "The Rabbi singing🔥🔥🔥",
       "kind": "short",
       "duration": "",
-      "views": "443 views",
+      "views": "444 views",
       "publishedAt": "2026-11-19T14:00:13+00:00"
     },
     {
@@ -1035,7 +1051,7 @@
       "title": "we gotta bury his body!",
       "kind": "short",
       "duration": "",
-      "views": "447 views",
+      "views": "448 views",
       "publishedAt": "2026-11-03T21:37:05+00:00"
     },
     {
@@ -1043,7 +1059,7 @@
       "title": "די סיבות פארוואס די בית המקדש איז חרוב געווארן | אמונה - אות מב'",
       "kind": "short",
       "duration": "",
-      "views": "705 views",
+      "views": "706 views",
       "publishedAt": "2026-11-03T18:30:13+00:00"
     },
     {
@@ -1051,7 +1067,7 @@
       "title": "ווען משיח וועט קומען ווער עס איז קליין וועט ווערן גרויס | אמונה - אות מא'",
       "kind": "short",
       "duration": "",
-      "views": "311 views",
+      "views": "312 views",
       "publishedAt": "2026-11-03T05:00:07+00:00"
     },
     {
@@ -1059,7 +1075,7 @@
       "title": "ווען משיח וועט קומען וועלן די שרים ווערן קראנק | אמונה - אות מ'",
       "kind": "short",
       "duration": "",
-      "views": "418 views",
+      "views": "419 views",
       "publishedAt": "2026-10-28T21:00:07+00:00"
     },
     {
@@ -1067,7 +1083,7 @@
       "title": "משיח גייט קימען פלוצלינג און מען וועט כאפן א שאק פון שמחה | אמונה - אות לט'",
       "kind": "short",
       "duration": "",
-      "views": "205 views",
+      "views": "206 views",
       "publishedAt": "2026-10-27T13:30:06+00:00"
     },
     {
@@ -1099,7 +1115,7 @@
       "title": "אויב שווערט מען פאלטש פארלירט מען די אמונה | אמונה - אות לו'",
       "kind": "short",
       "duration": "",
-      "views": "482 views",
+      "views": "483 views",
       "publishedAt": "2026-10-25T02:15:33+00:00"
     },
     {
@@ -1107,7 +1123,7 @@
       "title": "אסאך מאל קען מען כאפן פעטש וועגן מען גלייבט | אמונה - אות לד'",
       "kind": "short",
       "duration": "",
-      "views": "236 views",
+      "views": "237 views",
       "publishedAt": "2026-10-20T22:40:13-07:00"
     },
     {
@@ -1115,7 +1131,7 @@
       "title": "אויב גלייבסטו פארגעבט די אייבערשטער אלע דיינע עבירות | אמונה - אות לג'",
       "kind": "short",
       "duration": "",
-      "views": "207 views",
+      "views": "208 views",
       "publishedAt": "2026-10-20T06:30:01-07:00"
     },
     {
@@ -1123,7 +1139,7 @@
       "title": "אויב האסטו אמונה ביסטו רואיג  | אמונה - אות לב'",
       "kind": "short",
       "duration": "",
-      "views": "220 views",
+      "views": "221 views",
       "publishedAt": "2026-10-19T01:00:40-07:00"
     },
     {
@@ -1131,7 +1147,7 @@
       "title": "דורך אמונה קען מען פארשטיין די אייבישטער | אמונה - אות לא'",
       "kind": "short",
       "duration": "",
-      "views": "307 views",
+      "views": "308 views",
       "publishedAt": "2026-10-18T06:00:08-07:00"
     },
     {
@@ -1155,7 +1171,7 @@
       "title": "אמונה קימט דורך צדקה | אמונה - אות ל'",
       "kind": "short",
       "duration": "",
-      "views": "221 views",
+      "views": "222 views",
       "publishedAt": "2026-10-13T22:00:10-07:00"
     },
     {
@@ -1163,7 +1179,7 @@
       "title": "jump into the mikva | טאנץ אריין אין מקוה",
       "kind": "short",
       "duration": "",
-      "views": "495 views",
+      "views": "497 views",
       "publishedAt": "2026-10-13T12:00:15-07:00"
     },
     {
@@ -1171,7 +1187,7 @@
       "title": "וועו מען פאלט פון אמונה קימט מען אן צו קרי | אמונה - אות כט'",
       "kind": "short",
       "duration": "",
-      "views": "292 views",
+      "views": "293 views",
       "publishedAt": "2026-10-13T10:00:22-07:00"
     },
     {
@@ -1179,7 +1195,7 @@
       "title": "ווען די פאלסט און אמונה מיינט אז מען איז דיך דן | אמונה - כח' | ספר המידות",
       "kind": "short",
       "duration": "",
-      "views": "103 views",
+      "views": "104 views",
       "publishedAt": "2026-10-12T23:10:22-07:00"
     },
     {
@@ -1203,7 +1219,7 @@
       "title": "מיטן וואשן די גאנצע האנט רייניגט מען די הארץ | אמונה - אות כז' | ספר המידות",
       "kind": "short",
       "duration": "",
-      "views": "416 views",
+      "views": "417 views",
       "publishedAt": "2026-10-10T18:00:25-07:00"
     },
     {
@@ -1211,7 +1227,7 @@
       "title": "אויב האסטו נישט אמונה, ביסטו מזלזל און די תורה | אמונה - אות כו' | ספר המידות",
       "kind": "short",
       "duration": "",
-      "views": "168 views",
+      "views": "169 views",
       "publishedAt": "2026-10-08T16:30:11-07:00"
     },
     {
@@ -1219,7 +1235,7 @@
       "title": "דורך קנאה פאלט מען פון אמונה | אמונה - אות כה'",
       "kind": "short",
       "duration": "",
-      "views": "143 views",
+      "views": "144 views",
       "publishedAt": "2026-10-08T00:00:12-07:00"
     },
     {
@@ -1227,7 +1243,7 @@
       "title": "שווייג וועסטו באקומען אמונה | אמונה - אות כד'",
       "kind": "short",
       "duration": "",
-      "views": "165 views",
+      "views": "166 views",
       "publishedAt": "2026-10-07T22:15:05-07:00"
     },
     {
@@ -1235,7 +1251,7 @@
       "title": "אויב פארליסטו אמונה וויין | אמונה - אות כג'",
       "kind": "short",
       "duration": "",
-      "views": "334 views",
+      "views": "335 views",
       "publishedAt": "2026-10-07T00:00:39-07:00"
     },
     {
@@ -1243,7 +1259,7 @@
       "title": "זינדיגען ברענגט כפירה | אמונה - אות כב'",
       "kind": "short",
       "duration": "",
-      "views": "198 views",
+      "views": "199 views",
       "publishedAt": "2026-10-06T00:00:17-07:00"
     },
     {
@@ -1275,7 +1291,7 @@
       "title": "דורך אמונה ווערט מען קליג | אמונה - אות יט'",
       "kind": "short",
       "duration": "",
-      "views": "193 views",
+      "views": "194 views",
       "publishedAt": "2026-09-29T03:00:18-07:00"
     },
     {
@@ -1283,7 +1299,7 @@
       "title": "אמונה איז אַזוי ווי צדקה | אמונה - אות יח'",
       "kind": "short",
       "duration": "",
-      "views": "146 views",
+      "views": "147 views",
       "publishedAt": "2026-09-29T00:00:20-07:00"
     },
     {
@@ -1291,7 +1307,7 @@
       "title": "מתנגדים קימען פון פאלן און אמונה | אמונה - אות יז'",
       "kind": "short",
       "duration": "",
-      "views": "149 views",
+      "views": "150 views",
       "publishedAt": "2026-09-25T00:37:14-07:00"
     },
     {
@@ -1323,7 +1339,7 @@
       "title": "מען העלפט אידן אויף יום טוב  | abcharity.org/jewforjew",
       "kind": "short",
       "duration": "",
-      "views": "384 views",
+      "views": "385 views",
       "publishedAt": "2026-09-22T10:07:46-07:00"
     },
     {
@@ -1331,7 +1347,7 @@
       "title": "קיקן אויף א ריינע הימל ברענגט אמונה | אמונה - אות יד'",
       "kind": "short",
       "duration": "",
-      "views": "251 views",
+      "views": "252 views",
       "publishedAt": "2026-09-21T22:03:14-07:00"
     },
     {
@@ -1339,7 +1355,7 @@
       "title": "דורך זיך איבערעסן פארלירט מען אמונה | אמונה אות - יג'",
       "kind": "short",
       "duration": "",
-      "views": "290 views",
+      "views": "291 views",
       "publishedAt": "2026-09-20T00:10:35-07:00"
     },
     {
@@ -1371,7 +1387,7 @@
       "title": "אויב פארליסטו אמונה גיי צו קברי צדיקים | אמונה - אות ט'",
       "kind": "short",
       "duration": "",
-      "views": "271 views",
+      "views": "272 views",
       "publishedAt": "2026-09-14T23:00:14-07:00"
     },
     {
@@ -1379,7 +1395,7 @@
       "title": "תשובה האט נישט קיין זמן",
       "kind": "short",
       "duration": "",
-      "views": "95 views",
+      "views": "96 views",
       "publishedAt": "2026-09-14T16:00:16-07:00"
     },
     {
@@ -1387,7 +1403,7 @@
       "title": "אויב פארלירט מען עפעס מיינט עס פעלט און אמונה",
       "kind": "short",
       "duration": "",
-      "views": "418 views",
+      "views": "419 views",
       "publishedAt": "2026-09-14T00:00:35-07:00"
     },
     {
@@ -1395,7 +1411,7 @@
       "title": "מען דארף רייניגן די הארץ פאר אמונה | אמונה - אות ז'",
       "kind": "short",
       "duration": "",
-      "views": "245 views",
+      "views": "246 views",
       "publishedAt": "2026-09-11T00:00:36-07:00"
     },
     {
@@ -1403,7 +1419,7 @@
       "title": "דורך אמונה האט די אייבערשטער דיר ליב אזוי ווי א מאן צו א פרוי | אמונה - אות ו'",
       "kind": "short",
       "duration": "",
-      "views": "158 views",
+      "views": "159 views",
       "publishedAt": "2026-09-10T00:00:03-07:00"
     },
     {
@@ -1427,7 +1443,7 @@
       "title": "מיט אמונה קען מען משיג זיין אז שלעכטע זאכן איז לטובה | אמונה - אות ד'",
       "kind": "short",
       "duration": "",
-      "views": "167 views",
+      "views": "168 views",
       "publishedAt": "2026-09-08T14:30:06-07:00"
     },
     {
@@ -1435,7 +1451,7 @@
       "title": "Living Your Real Life vs. Scrolling for Approval | Rabbi Yisrael Mozes #Shorts",
       "kind": "short",
       "duration": "",
-      "views": "390 views",
+      "views": "391 views",
       "publishedAt": "2026-09-07T14:00:03-07:00"
     },
     {
@@ -1443,7 +1459,7 @@
       "title": "ווען זאכן געשעהן גלייב עס איז די אייבערשטער | אמונה - אות ג'",
       "kind": "short",
       "duration": "",
-      "views": "208 views",
+      "views": "209 views",
       "publishedAt": "2026-09-07T00:15:02-07:00"
     },
     {
@@ -1467,7 +1483,7 @@
       "title": "מען דארף נישט זעהן מופתים צו גלייבן | אמונה - אות א'",
       "kind": "short",
       "duration": "",
-      "views": "360 views",
+      "views": "361 views",
       "publishedAt": "2026-09-03T23:00:35-07:00"
     },
     {
@@ -2867,7 +2883,7 @@
       "title": "#רמבם #torahlectures #אידיש !hashem is the boss",
       "kind": "short",
       "duration": "",
-      "views": "871 views",
+      "views": "872 views",
       "publishedAt": "2026-03-12T13:00:39-07:00"
     },
     {
@@ -3012,11 +3028,19 @@
     "title": "נאר מיט שמחה",
     "videos": [
       {
+        "id": "wfRHTwZrrNY",
+        "title": "וואס האב איך פון לעבן??? | הרב ישראל מאזעס שליט\"א | אידיש ",
+        "kind": "video",
+        "duration": "1:08:36",
+        "views": "192 views",
+        "publishedAt": "2026-12-24T21:00:32+00:00"
+      },
+      {
         "id": "DjE7tkbmh4k",
         "title": "נאך א בעבי | שיעור רק לאברכים | הרב ישראל מאזעס שליט\"א | אידיש ",
         "kind": "video",
         "duration": "20:16",
-        "views": "8.9 thousand views",
+        "views": "9 thousand views",
         "publishedAt": "2026-12-17T21:00:26+00:00"
       },
       {
@@ -3024,7 +3048,7 @@
         "title": "חנוכה איז זיס | שיעור בחבורת פריעדמאן | הרב ישראל מאזעס שליט״א | אידיש",
         "kind": "video",
         "duration": "1:00:45",
-        "views": "599 views",
+        "views": "600 views",
         "publishedAt": "2026-12-09T19:00:20+00:00"
       },
       {
@@ -3040,7 +3064,7 @@
         "title": "וואס איז אהבת ישראל? | הרב ישראל מאזעס שליט״א | אידיש",
         "kind": "video",
         "duration": "45:40",
-        "views": "743 views",
+        "views": "744 views",
         "publishedAt": "2026-11-26T23:30:04+00:00"
       },
       {
@@ -3104,7 +3128,7 @@
         "title": "במי אני בוחר? | הרב ישראל מוזס שליט\"א | עברית ",
         "kind": "video",
         "duration": "21:20",
-        "views": "881 views",
+        "views": "882 views",
         "publishedAt": "2026-10-13T10:00:09-07:00"
       },
       {
@@ -3424,7 +3448,7 @@
         "title": "שיעור בקרית יואל בביהמ\"ד ברסלב 143 Acres Rd. | רבי ישראל מאזעס | אידיש",
         "kind": "video",
         "duration": "49:24",
-        "views": "921 views",
+        "views": "923 views",
         "publishedAt": "2026-01-23T06:34:40-08:00"
       },
       {
@@ -3509,6 +3533,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-24T20:42:53.253Z",
+  "checkedAt": "2026-12-25T00:49:40.303Z",
   "added": 2
 }
