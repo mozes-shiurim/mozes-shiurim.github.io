@@ -142,7 +142,7 @@
       "title": "במי אני בוחר? | הרב ישראל מוזס שליט\"א | עברית ",
       "kind": "video",
       "duration": "21:20",
-      "views": "882 views",
+      "views": "884 views",
       "publishedAt": "2026-10-13T10:00:09-07:00"
     },
     {
@@ -222,7 +222,7 @@
       "title": "אנחנו פה לעשות רצון ה’ | שיעור בעברית | הרב ישראל מאזעס שליט\"א ",
       "kind": "video",
       "duration": "1:03:06",
-      "views": "575 views",
+      "views": "576 views",
       "publishedAt": "2026-08-17T09:00:38-07:00"
     },
     {
@@ -567,11 +567,27 @@
       "publishedAt": "2025-10-29"
     },
     {
+      "id": "wzrNPpiphN8",
+      "title": "ביי די 14 כאפט ער א פראסק",
+      "kind": "short",
+      "duration": "",
+      "views": "109 views",
+      "publishedAt": "2026-12-27T20:00:34+00:00"
+    },
+    {
+      "id": "7-i3zqmbz7g",
+      "title": "ווילסט נישט קיין האג? גיי צו העלפ...",
+      "kind": "short",
+      "duration": "",
+      "views": "177 views",
+      "publishedAt": "2026-12-27T18:30:32+00:00"
+    },
+    {
       "id": "vycKKIxzo3Q",
       "title": "מענטשן ווערן זייער שנעל נערוועז",
       "kind": "short",
       "duration": "",
-      "views": "8 views",
+      "views": "160 views",
       "publishedAt": "2026-12-27T16:00:13+00:00"
     },
     {
@@ -579,7 +595,7 @@
       "title": "אלע פייגלעך און קאפ פליען אוועק פון אמונה | אמונה - חלק שני - אות ט'",
       "kind": "short",
       "duration": "",
-      "views": "191 views",
+      "views": "192 views",
       "publishedAt": "2026-12-25T08:00:25+00:00"
     },
     {
@@ -587,7 +603,7 @@
       "title": "שבת איז זיס",
       "kind": "short",
       "duration": "",
-      "views": "402 views",
+      "views": "404 views",
       "publishedAt": "2026-12-24T23:01:41+00:00"
     },
     {
@@ -595,7 +611,7 @@
       "title": "וועסט זיך היילן ביי די זעכצוג",
       "kind": "short",
       "duration": "",
-      "views": "337 views",
+      "views": "347 views",
       "publishedAt": "2026-12-24T18:00:14+00:00"
     },
     {
@@ -627,7 +643,7 @@
       "title": "family plan",
       "kind": "short",
       "duration": "",
-      "views": "171 views",
+      "views": "173 views",
       "publishedAt": "2026-12-22T23:00:32+00:00"
     },
     {
@@ -643,7 +659,7 @@
       "title": "ער האט א פראבלעים",
       "kind": "short",
       "duration": "",
-      "views": "322 views",
+      "views": "323 views",
       "publishedAt": "2026-12-22T18:00:33+00:00"
     },
     {
@@ -659,7 +675,7 @@
       "title": "איז קינדער א פראבלעים?",
       "kind": "short",
       "duration": "",
-      "views": "515 views",
+      "views": "516 views",
       "publishedAt": "2026-12-21T23:00:21+00:00"
     },
     {
@@ -683,7 +699,7 @@
       "title": "Honeymoon",
       "kind": "short",
       "duration": "",
-      "views": "136 views",
+      "views": "137 views",
       "publishedAt": "2026-12-20T19:00:29+00:00"
     },
     {
@@ -739,7 +755,7 @@
       "title": "ווי אזוי דיעלט מען מיט א מחלל שבת | אמונה - חלק שני - אות ב'",
       "kind": "short",
       "duration": "",
-      "views": "286 views",
+      "views": "287 views",
       "publishedAt": "2026-12-11T05:30:11+00:00"
     },
     {
@@ -1051,7 +1067,7 @@
       "title": "מלחמה מיינט אז די גאולה קימט שוין | אמונה - אות מד'",
       "kind": "short",
       "duration": "",
-      "views": "363 views",
+      "views": "365 views",
       "publishedAt": "2026-11-04T19:00:07+00:00"
     },
     {
@@ -3144,7 +3160,7 @@
         "title": "במי אני בוחר? | הרב ישראל מוזס שליט\"א | עברית ",
         "kind": "video",
         "duration": "21:20",
-        "views": "882 views",
+        "views": "884 views",
         "publishedAt": "2026-10-13T10:00:09-07:00"
       },
       {
@@ -3224,7 +3240,7 @@
         "title": "אנחנו פה לעשות רצון ה’ | שיעור בעברית | הרב ישראל מאזעס שליט\"א ",
         "kind": "video",
         "duration": "1:03:06",
-        "views": "575 views",
+        "views": "576 views",
         "publishedAt": "2026-08-17T09:00:38-07:00"
       },
       {
@@ -3549,6 +3565,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-27T17:28:55.395Z",
-  "added": 1
+  "checkedAt": "2026-12-27T21:33:04.212Z",
+  "added": 2
 }
